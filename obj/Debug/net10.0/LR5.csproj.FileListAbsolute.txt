@@ -7,6 +7,7 @@
 /home/saint/Prog/LR5/obj/Debug/net10.0/LR5.AssemblyInfoInputs.cache
 /home/saint/Prog/LR5/obj/Debug/net10.0/LR5.AssemblyInfo.cs
 /home/saint/Prog/LR5/obj/Debug/net10.0/LR5.csproj.CoreCompileInputs.cache
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.sourcelink.json
 /home/saint/Prog/LR5/obj/Debug/net10.0/LR5.dll
 /home/saint/Prog/LR5/obj/Debug/net10.0/refint/LR5.dll
 /home/saint/Prog/LR5/obj/Debug/net10.0/LR5.pdb
