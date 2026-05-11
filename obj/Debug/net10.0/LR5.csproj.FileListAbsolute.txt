@@ -1,0 +1,14 @@
+/home/saint/Prog/LR5/bin/Debug/net10.0/LR5
+/home/saint/Prog/LR5/bin/Debug/net10.0/LR5.deps.json
+/home/saint/Prog/LR5/bin/Debug/net10.0/LR5.runtimeconfig.json
+/home/saint/Prog/LR5/bin/Debug/net10.0/LR5.dll
+/home/saint/Prog/LR5/bin/Debug/net10.0/LR5.pdb
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.GeneratedMSBuildEditorConfig.editorconfig
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.AssemblyInfoInputs.cache
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.AssemblyInfo.cs
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.csproj.CoreCompileInputs.cache
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.dll
+/home/saint/Prog/LR5/obj/Debug/net10.0/refint/LR5.dll
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.pdb
+/home/saint/Prog/LR5/obj/Debug/net10.0/LR5.genruntimeconfig.cache
+/home/saint/Prog/LR5/obj/Debug/net10.0/ref/LR5.dll
