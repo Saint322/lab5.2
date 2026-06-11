@@ -4,172 +4,221 @@ using System.Linq;
 
 namespace AirportLab
 {
-    // Перечисление для типов рейсов
-    public enum FlightType
-    {
-        Domestic,
-        International,
-        Charter
-    }
-
-    // Класс "Тариф"
-    public class Tariff
-    {
-        public string Destination { get; set; }
-        public FlightType Type { get; set; }
-        public decimal Price { get; set; }
-
-        public Tariff(string destination, FlightType type, decimal price)
-        {
-            Destination = destination;
-            Type = type;
-            Price = price;
-        }
-
-        public override string ToString()
-        {
-            return $"{Destination} ({Type}) - {Price:C}";
-        }
-    }
-
-    // Класс "Паспортные данные"
-    public class Passport
-    {
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string PassportNumber { get; set; }
-
-        public Passport(string firstName, string lastName, string passportNumber)
-        {
-            FirstName = firstName;
-            LastName = lastName;
-            PassportNumber = passportNumber;
-        }
-
-        public override string ToString()
-        {
-            return $"{FirstName} {LastName} ({PassportNumber})";
-        }
-    }
-
-    // Класс "Билет"
-    public class Ticket
-    {
-        public Tariff Tariff { get; set; }
-        public Passport Passenger { get; set; }
-        public DateTime PurchaseDate { get; set; }
-
-        public Ticket(Tariff tariff, Passport passenger)
-        {
-            Tariff = tariff;
-            Passenger = passenger;
-            PurchaseDate = DateTime.Now;
-        }
-
-        public decimal GetPrice()
-        {
-            return Tariff.Price;
-        }
-
-        public override string ToString()
-        {
-            return $"Билет: {Tariff.Destination} | {Passenger} | {Tariff.Price:C} | {PurchaseDate}";
-        }
-    }
-
-    // Класс "Касса аэропорта"
-    public class TicketOffice
-    {
-        private List<Tariff> tariffs = new List<Tariff>();
-        private List<Ticket> soldTickets = new List<Ticket>();
-
-        // Добавление тарифа
-        public void AddTariff(Tariff tariff)
-        {
-            tariffs.Add(tariff);
-            Console.WriteLine($"Добавлен тариф: {tariff}");
-        }
-
-        // Регистрация покупки билета
-        public Ticket SellTicket(string destination, Passport passenger)
-        {
-            Tariff tariff = tariffs.Find(t => t.Destination.Equals(destination, StringComparison.OrdinalIgnoreCase));
-            if (tariff == null)
-            {
-                Console.WriteLine($"Ошибка: направление '{destination}' не найдено.");
-                return null;
-            }
-
-            Ticket ticket = new Ticket(tariff, passenger);
-            soldTickets.Add(ticket);
-            Console.WriteLine($"Продан билет: {ticket}");
-            return ticket;
-        }
-
-        // Расчет стоимости билетов, купленных конкретным пассажиром
-        public decimal GetTotalForPassenger(string passportNumber)
-        {
-            return soldTickets
-                .Where(t => t.Passenger.PassportNumber == passportNumber)
-                .Sum(t => t.GetPrice());
-        }
-
-        // Расчет стоимости всех проданных билетов
-        public decimal GetTotalSold()
-        {
-            return soldTickets.Sum(t => t.GetPrice());
-        }
-
-        // Вывод всех тарифов
-        public void PrintTariffs()
-        {
-            Console.WriteLine("\nСписок тарифов:");
-            foreach (var t in tariffs)
-                Console.WriteLine(t);
-        }
-
-        // Вывод всех проданных билетов
-        public void PrintSoldTickets()
-        {
-            Console.WriteLine("\nПроданные билеты:");
-            foreach (var t in soldTickets)
-                Console.WriteLine(t);
-        }
-    }
-
-    // Основной класс для демонстрации
     class Program
     {
+        static Airport airport = new Airport("Шереметьево", "Москва", "Россия", 6, true);
+
         static void Main(string[] args)
         {
-            // Создаем кассу
-            TicketOffice office = new TicketOffice();
+            airport.AddTariff(new Tariff("Москва", FlightType.Domestic, 5000m));
+            airport.AddTariff(new Tariff("Стамбул", FlightType.International, 12000m));
+            airport.AddTariff(new Tariff("Анталья", FlightType.Charter, 8000m));
+            airport.AddTariff(new Tariff("Сочи", FlightType.Domestic, 4500m));
 
-            // Ввод тарифов
-            office.AddTariff(new Tariff("Москва", FlightType.Domestic, 5000m));
-            office.AddTariff(new Tariff("Стамбул", FlightType.International, 12000m));
-            office.AddTariff(new Tariff("Анталья", FlightType.Charter, 8000m));
-            office.AddTariff(new Tariff("Сочи", FlightType.Domestic, 4500m));
+            bool exit = false;
+            while (!exit)
+            {
+                Console.Clear();
+                Console.WriteLine("=== СИСТЕМА АЭРОПОРТА ===");
+                Console.WriteLine(airport.GetAirportInfo());
+                Console.WriteLine("\n1. Показать все тарифы");
+                Console.WriteLine("2. Добавить новый тариф");
+                Console.WriteLine("3. Купить билет");
+                Console.WriteLine("4. Показать проданные билеты");
+                Console.WriteLine("5. Показать сумму для пассажира");
+                Console.WriteLine("6. Показать общую выручку");
+                Console.WriteLine("7. Показать популярные направления");
+                Console.WriteLine("8. Выход");
+                Console.Write("\nВыберите действие: ");
 
-            // Ввод паспортных данных пассажиров
-            Passport p1 = new Passport("Иван", "Иванов", "1234 567890");
-            Passport p2 = new Passport("Мария", "Петрова", "0987 654321");
+                string choice = Console.ReadLine();
 
-            // Регистрация покупок билетов
-            office.SellTicket("Стамбул", p1);
-            office.SellTicket("Москва", p1);
-            office.SellTicket("Сочи", p2);
-            office.SellTicket("Анталья", p2);
-            office.SellTicket("Москва", p2);
+                switch (choice)
+                {
+                    case "1":
+                        ShowTariffs();
+                        break;
+                    case "2":
+                        AddNewTariff();
+                        break;
+                    case "3":
+                        BuyTicket();
+                        break;
+                    case "4":
+                        ShowSoldTickets();
+                        break;
+                    case "5":
+                        ShowPassengerTotal();
+                        break;
+                    case "6":
+                        ShowTotalRevenue();
+                        break;
+                    case "7":
+                        ShowPopularDestinations();
+                        break;
+                    case "8":
+                        exit = true;
+                        break;
+                    default:
+                        Console.WriteLine("Неверный выбор!");
+                        break;
+                }
 
-            // Печать состояния
-            office.PrintTariffs();
-            office.PrintSoldTickets();
+                if (!exit)
+                {
+                    Console.WriteLine("\nНажмите любую клавишу...");
+                    Console.ReadKey();
+                }
+            }
+        }
 
-            // Расчеты
-            Console.WriteLine($"\nСумма билетов Иванова: {office.GetTotalForPassenger("1234 567890"):C}");
-            Console.WriteLine($"Сумма билетов Петровой: {office.GetTotalForPassenger("0987 654321"):C}");
-            Console.WriteLine($"Общая выручка: {office.GetTotalSold():C}");
+        static void ShowTariffs()
+        {
+            Console.WriteLine("\n=== Список тарифов ===");
+            var tariffs = airport.GetTariffs();
+            if (tariffs.Count == 0) 
+            { 
+                Console.WriteLine("Тарифы отсутствуют"); 
+                return; 
+            }
+            for (int i = 0; i < tariffs.Count; i++)
+                Console.WriteLine($"{i + 1}. {tariffs[i]}");
+        }
+
+        static void AddNewTariff()
+        {
+            Console.WriteLine("\n=== Добавление тарифа ===");
+            Console.Write("Направление: "); 
+            string dest = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(dest)) 
+            { 
+                Console.WriteLine("Ошибка!"); 
+                return; 
+            }
+
+            Console.WriteLine("Тип рейса: 1-Внутр, 2-Междунар, 3-Чартер");
+            string typeChoice = Console.ReadLine();
+            FlightType type;
+            
+            if (typeChoice == "1")
+                type = FlightType.Domestic;
+            else if (typeChoice == "2")
+                type = FlightType.International;
+            else if (typeChoice == "3")
+                type = FlightType.Charter;
+            else
+            {
+                Console.WriteLine("Ошибка!");
+                return;
+            }
+
+            Console.Write("Цена: ");
+            if (!decimal.TryParse(Console.ReadLine(), out decimal price) || price <= 0)
+            {
+                Console.WriteLine("Ошибка!"); 
+                return;
+            }
+
+            airport.AddTariff(new Tariff(dest, type, price));
+            Console.WriteLine("Тариф добавлен!");
+        }
+
+        static void BuyTicket()
+        {
+            Console.WriteLine("\n=== Покупка билета ===");
+            var tariffs = airport.GetTariffs();
+            if (!airport.HasTariffs()) 
+            { 
+                Console.WriteLine("Нет тарифов!"); 
+                return; 
+            }
+
+            for (int i = 0; i < tariffs.Count; i++)
+                Console.WriteLine($"{i + 1}. {tariffs[i].Destination} - {tariffs[i].Price:C}");
+
+            Console.Write("Выберите направление: ");
+            if (!int.TryParse(Console.ReadLine(), out int idx) || idx < 1 || idx > tariffs.Count)
+            {
+                Console.WriteLine("Ошибка!"); 
+                return;
+            }
+
+            Console.Write("Имя: "); 
+            string fn = Console.ReadLine();
+            Console.Write("Фамилия: "); 
+            string ln = Console.ReadLine();
+            Console.Write("Номер паспорта: "); 
+            string passportNum = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(fn) || string.IsNullOrWhiteSpace(ln) || string.IsNullOrWhiteSpace(passportNum))
+            {
+                Console.WriteLine("Ошибка!"); 
+                return;
+            }
+
+            Ticket ticket = airport.SellTicket(tariffs[idx - 1].Destination, new Passport(fn, ln, passportNum));
+            if (ticket != null) 
+                Console.WriteLine($"Билет продан! Цена: {ticket.GetPrice():C}");
+            else 
+                Console.WriteLine("Ошибка!");
+        }
+
+        static void ShowSoldTickets()
+        {
+            Console.WriteLine("\n=== Проданные билеты ===");
+            var tickets = airport.GetSoldTickets();
+            if (!airport.HasSoldTickets()) 
+            { 
+                Console.WriteLine("Нет продаж"); 
+                return; 
+            }
+            foreach (var t in tickets) 
+                Console.WriteLine(t);
+            Console.WriteLine($"\nВсего продано: {airport.GetTotalTicketsSold()}");
+        }
+
+        static void ShowPassengerTotal()
+        {
+            Console.WriteLine("\n=== Сумма по пассажиру ===");
+            var tickets = airport.GetSoldTickets();
+            if (!airport.HasSoldTickets()) 
+            { 
+                Console.WriteLine("Нет продаж"); 
+                return; 
+            }
+
+            var passengers = tickets.Select(t => t.Passenger).GroupBy(p => p.PassportNumber).Select(g => g.First()).ToList();
+            for (int i = 0; i < passengers.Count; i++)
+                Console.WriteLine($"{i + 1}. {passengers[i]}");
+
+            Console.Write("Выберите пассажира: ");
+            if (!int.TryParse(Console.ReadLine(), out int idx) || idx < 1 || idx > passengers.Count)
+            {
+                Console.WriteLine("Ошибка!"); 
+                return;
+            }
+
+            decimal total = airport.GetTotalForPassenger(passengers[idx - 1].PassportNumber);
+            Console.WriteLine($"Общая сумма: {total:C}");
+        }
+
+        static void ShowTotalRevenue()
+        {
+            Console.WriteLine($"\nОбщая выручка: {airport.GetTotalRevenue():C}");
+            Console.WriteLine($"Средняя цена билета: {airport.GetAverageTicketPrice():C}");
+        }
+
+        static void ShowPopularDestinations()
+        {
+            Console.WriteLine("\n=== Популярные направления ===");
+            var destinations = airport.GetPopularDestinations();
+            if (destinations.Count == 0)
+            {
+                Console.WriteLine("Нет проданных билетов");
+                return;
+            }
+            foreach (var dest in destinations)
+                Console.WriteLine($"{dest.Key}: {dest.Value} билетов");
         }
     }
 }

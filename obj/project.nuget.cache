@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "MgCUGLp66do=",
+  "dgSpecHash": "ZjP2D5cG+o8=",
   "success": true,
   "projectFilePath": "/home/saint/Prog/LR5/LR5.csproj",
   "expectedPackageFiles": [
-    "/home/saint/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.4/microsoft.aspnetcore.app.ref.10.0.4.nupkg.sha512"
+    "/home/saint/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.8/microsoft.aspnetcore.app.ref.10.0.8.nupkg.sha512"
   ],
   "logs": []
 }
